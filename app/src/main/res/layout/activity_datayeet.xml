@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0D0F12"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="DataYeet"
+            android:textColor="#00E5FF"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ยิงไฟล์เข้า ThemeManager"
+            android:textColor="#6B7685"
+            android:textSize="13sp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Shizuku Card -->
+        <LinearLayout
+            android:id="@+id/cardShizuku"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_card"
+            android:padding="14dp"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SHIZUKU"
+                    android:textColor="#6B7685"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvShizukuStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="กำลังเช็ค..."
+                    android:textColor="#EAEDF2"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnRequestPerm"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="อนุญาต"
+                android:textSize="12sp"
+                android:backgroundTint="#00E5FF"
+                android:textColor="#0D0F12"
+                android:visibility="gone"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/btnRefresh"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="รีเฟรช"
+                android:textSize="12sp"
+                android:backgroundTint="#1E232B"
+                android:textColor="#6B7685" />
+        </LinearLayout>
+
+        <!-- Target path info -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="DESTINATION"
+            android:textColor="#6B7685"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Android/data/com.android.thememanager/files/MIUI/theme/.data/"
+            android:textColor="#007A8A"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:background="@drawable/bg_card"
+            android:padding="12dp"
+            android:layout_marginBottom="14dp" />
+
+        <!-- Source -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SOURCE FILE"
+            android:textColor="#6B7685"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="14dp">
+
+            <EditText
+                android:id="@+id/etSrcPath"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="/sdcard/myfile.mtz"
+                android:textColor="#EAEDF2"
+                android:textColorHint="#6B7685"
+                android:textSize="13sp"
+                android:fontFamily="monospace"
+                android:background="@drawable/bg_input"
+                android:padding="12dp"
+                android:singleLine="true"
+                android:layout_marginEnd="8dp"
+                android:inputType="textUri" />
+
+            <Button
+                android:id="@+id/btnPickFile"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="เลือก"
+                android:textSize="12sp"
+                android:backgroundTint="#1E232B"
+                android:textColor="#6B7685" />
+        </LinearLayout>
+
+        <!-- Dest sub path -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SUB PATH (ไว้เว้นว่างได้)"
+            android:textColor="#6B7685"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp" />
+
+        <EditText
+            android:id="@+id/etDestPath"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="subfolder/file.mtz  (เว้นว่าง = วางที่ root)"
+            android:textColor="#EAEDF2"
+            android:textColorHint="#6B7685"
+            android:textSize="13sp"
+            android:fontFamily="monospace"
+            android:background="@drawable/bg_input"
+            android:padding="12dp"
+            android:singleLine="true"
+            android:layout_marginBottom="8dp"
+            android:inputType="textUri" />
+
+        <!-- Preview -->
+        <TextView
+            android:id="@+id/tvPreview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#007A8A"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="14dp"
+            android:visibility="gone" />
+
+        <!-- Mode -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MODE"
+            android:textColor="#6B7685"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnModeCopy"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="COPY"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:backgroundTint="#00E5FF"
+                android:textColor="#0D0F12"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/btnModeMove"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="MOVE"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:backgroundTint="#1E232B"
+                android:textColor="#6B7685" />
+        </LinearLayout>
+
+        <!-- Action Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="14dp">
+
+            <Button
+                android:id="@+id/btnYeet"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:text="🚀 YEET"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:backgroundTint="#00E5FF"
+                android:textColor="#0D0F12"
+                android:layout_marginEnd="10dp" />
+
+            <Button
+                android:id="@+id/btnList"
+                android:layout_width="wrap_content"
+                android:layout_height="52dp"
+                android:text="LIST"
+                android:textSize="13sp"
+                android:backgroundTint="#1E232B"
+                android:textColor="#6B7685" />
+        </LinearLayout>
+
+        <!-- Log -->
+        <TextView
+            android:id="@+id/tvLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:padding="14dp"
+            android:textColor="#EAEDF2"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:lineSpacingMultiplier="1.4"
+            android:visibility="gone"
+            android:textIsSelectable="true"
+            android:layout_marginBottom="32dp" />
+
+    </LinearLayout>
+</ScrollView>
